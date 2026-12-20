@@ -2,6 +2,7 @@ import {useEffect,useRef,useState,FormEvent} from 'react'
 import {X,Trash2,Check,Plus,Download} from 'lucide-react'
 import {cats,Data,Goal,Habit,Task,Profile,Sleep,uid,newTask,duration,sleepMins,shift,fmt,pad} from './model'
 import type {Save} from './use-plan'
+import {DeviceSettings,localMode} from './local'
 
 export type Edit={type:'task'|'profile'|'habit'|'goal'|'sleep'|'read'|'note'|'water',id?:string,date?:string,time?:string,event?:boolean,cat?:number,task?:Task}
 type Props={edit:Edit,data:Data,day:string,today:string,save:Save,close:()=>void}
@@ -67,8 +68,9 @@ export function Editor({edit,data,day,today,save,close}:Props){
  <label>Вода, стаканов<input type="number" min="1" max="24" required value={p.water||''} onChange={e=>P({...p,water:+e.target.value})}/></label></div>
  <div className="pair"><label>Чтение, стр.<input type="number" min="1" max="1000" required value={p.read||''} onChange={e=>P({...p,read:+e.target.value})}/></label>
  <label>Фокус, мин<input type="number" min="1" max="120" required value={p.focus||''} onChange={e=>P({...p,focus:+e.target.value})}/></label></div>
- <small>Часовой пояс — Москва. Данные привязаны к твоей учётной записи. Напоминания и внешний календарь не подключены.</small>
+ <small>{localMode?'Время московское. Записи хранятся только в этом браузере. Для переноса на другое устройство или перед очисткой браузера скачай копию в JSON.':'Часовой пояс — Москва. Данные привязаны к твоей учётной записи. Напоминания и внешний календарь не подключены.'}</small>
  <button type="button" className="textbtn" onClick={download}><Download size={17}/> Скачать записи в JSON</button>
+ {localMode&&<DeviceSettings data={data} save={save} close={close}/>}
  </>}
  {type==='sleep'&&<>
  <p>Ночь на {fmt(d)}</p>

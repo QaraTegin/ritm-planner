@@ -1,14 +1,16 @@
 "use client"
 import {useEffect,useRef,useState} from 'react'
-import {Activity,BookOpen,CalendarDays,CalendarRange,ChartNoAxesColumn,Check,ChevronLeft,ChevronRight,CircleCheckBig,CircleDashed,ClipboardList,CloudCheck,CloudOff,Droplet,Flame,Heart,House,LoaderCircle,ListTodo,Menu,Minus,Moon,NotebookPen,Pencil,Plus,Settings2,Settings,Smile,Sparkles,Sun,Target,Timer,Trophy,X} from 'lucide-react'
+import {Activity,BookOpen,CalendarDays,CalendarRange,ChartNoAxesColumn,Check,ChevronLeft,ChevronRight,CircleCheckBig,CircleDashed,ClipboardList,HardDrive,CloudCheck,CloudOff,Droplet,Flame,Heart,House,LoaderCircle,ListTodo,Menu,Minus,Moon,NotebookPen,Pencil,Plus,Settings2,Settings,Smile,Sparkles,Sun,Target,Timer,Trophy,X} from 'lucide-react'
 import {asDate,cap,cats,colors,daysText,duration,fmt,Habit,list,moscow,Profile,quickTask,range,shift,sleepMins,Sleep,Task,uid,weekdays,weekOf} from './model'
-import {usePlan} from './use-plan'
+import {usePlan as useServerPlan} from './use-plan'
+import {useLocalPlan,localMode} from './local'
 import {active,Goals,Habits,hit,Meter,moods,Stats,summarize,Tick} from './insights'
 import {Dial,Flower,Glass,Trails,Weather} from './art'
 import {Focus} from './focus'
 import {Calendar} from './calendar'
 import {Editor,Edit} from './editor'
 
+const usePlan=localMode?useLocalPlan:useServerPlan
 const nav=[{name:'Мой день',short:'День',icon:Sun},{name:'Календарь',short:'Календарь',icon:CalendarDays},{name:'Привычки',short:'Привычки',icon:CircleCheckBig},{name:'Мои цели',short:'Цели',icon:Target},{name:'Статистика',short:'Итоги',icon:ChartNoAxesColumn}]
 const greeting=(h:number)=>h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':h<23?'Добрый вечер':'Доброй ночи'
 const litres=(n:number)=>String(n*.25).replace('.',',')
@@ -84,7 +86,7 @@ export default function Home(){
   <div className="spacer"/><Trails/>
   <div className="asideBtm">
   <button className="settings" onClick={settings}><Settings/>Настройки</button>
-  <div className="sync">{state==='saving'?<><LoaderCircle className="spin"/>Сохранение</>:state==='offline'?<button onClick={reload}><CloudOff/>Повторить</button>:<><CloudCheck/>Сохранено</>}</div>
+  <div className="sync">{state==='saving'?<><LoaderCircle className="spin"/>Сохранение</>:state==='offline'?<button onClick={reload}><CloudOff/>Повторить</button>:localMode?<><HardDrive/>В браузере</>:<><CloudCheck/>Сохранено</>}</div>
   </div>
  </aside>
  <main className="workspace">
@@ -100,7 +102,7 @@ export default function Home(){
    <button className="icon" aria-label="Следующая неделя" onClick={()=>select(shift(day,7))}><ChevronRight/></button>
   </div>}
  </header>
- {state==='offline'&&<button className="offline" onClick={reload}><CloudOff size={18}/>Нет связи с сервером. Повторить сохранение</button>}
+ {state==='offline'&&<button className="offline" onClick={reload}><CloudOff size={18}/>{localMode?'Браузер не сохранил записи. Повторить':'Нет связи с сервером. Повторить сохранение'}</button>}
  <div className="daily" hidden={page!==0}>
  <form className="quick" onSubmit={e=>{e.preventDefault();addQuick()}}>
  <Sparkles size={20}/><input aria-label="Быстро добавить задачу" value={input} onChange={e=>type(e.target.value)} maxLength={130} placeholder={narrow?(day!==today?"Новая задача":"Дари завтра в 10:00"):"Добавить задачу, например «Дари завтра в 10:00»"}/>
