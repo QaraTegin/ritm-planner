@@ -1,0 +1,17 @@
+{
+  "name": "Ритм · Личный планер",
+  "short_name": "Ритм",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#532484",
+  "theme_color": "#762e81",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
