@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_light_pet_avengers.sql",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:pages": "node build-pages.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -62,7 +63,9 @@
     "typescript": "5.9.3",
     "vinext": "1.0.0-beta.5",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.92.0",
+    "esbuild": "0.28.0",
+    "sharp": "0.35.4"
   },
   "type": "module",
   "overrides": {
